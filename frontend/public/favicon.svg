@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#18181b"/>
+  <text x="50%" y="52%" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="600" font-size="27" fill="#fafafa" text-anchor="middle" dominant-baseline="middle">AK</text>
+  <rect x="26.0" y="48.6" width="12" height="3" rx="1.5" fill="#34d399"/>
+</svg>

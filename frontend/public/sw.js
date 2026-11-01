@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-pwa-v1';
+const CACHE_NAME = 'portfolio-pwa-v2';
 const OFFLINE_URL = '/offline.html';
 
 // Assets to cache on install (app shell)
