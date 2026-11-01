@@ -8,6 +8,8 @@ export const profile = {
   resume: "/resume.pdf",
   photo: "/profile.jpg",
   headline: "I build backend systems that stay correct when things go wrong.",
+  headlineLead: "I build backend systems that stay correct",
+  headlineEndings: ["when things go wrong.", "when a worker crashes.", "when a request retries.", "when an agent makes things up."],
   summary:
     "Backend engineer at Pazago since March 2026, working on Provue.ai, a consumer AI platform with 200K+ users, and Mettle, an autonomous security-review agent. I work mostly in TypeScript, Node.js and PostgreSQL, on crash-safe agent runs, idempotent billing paths and pipelines that check what AI systems claim.",
   links: {
@@ -17,13 +19,6 @@ export const profile = {
     leetcode: "https://leetcode.com/u/Aditya_kushwaha_/",
   },
 };
-
-export const stats = [
-  { value: "200K+", label: "users on Provue.ai" },
-  { value: "870+", label: "merged pull requests" },
-  { value: "₹15K/mo", label: "AWS spend cut" },
-  { value: "9.69", label: "CGPA, B.Tech CS" },
-];
 
 export const experience = [
   {
