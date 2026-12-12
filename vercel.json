@@ -19,7 +19,7 @@
       "destination": "/icons/$1"
     },
     {
-      "source": "/((?!assets|icons|manifest\\.json|sw\\.js|offline\\.html|profile\\.jpg|resume\\.pdf|favicon\\.svg).*)",
+      "source": "/((?!assets|icons|manifest\\.json|sw\\.js|offline\\.html|profile\\.jpg|resume\\.pdf|favicon\\.svg|og\\.png|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],

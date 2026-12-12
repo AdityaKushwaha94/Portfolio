@@ -3,7 +3,7 @@ import { flows, systems } from "../data";
 import { ArrowUpRightIcon } from "./Icons";
 import Reveal from "./Reveal";
 import Section from "./Section";
-import { GearTrain, NutBolt } from "./Mechanics";
+import { GearTrain } from "./Mechanics";
 import SystemDiagram from "./SystemDiagram";
 
 const Systems = () => {
@@ -14,7 +14,6 @@ const Systems = () => {
     <Section id="systems" label="Architecture" title="Systems I've designed">
       <Reveal className="relative">
         <div className="pointer-events-none absolute -top-36 right-0 hidden items-end gap-4 md:flex" aria-hidden="true">
-          <NutBolt className="h-24 w-auto" />
           <GearTrain className="h-24 w-auto" />
         </div>
         <div role="tablist" aria-label="Systems" className="flex flex-wrap gap-2">

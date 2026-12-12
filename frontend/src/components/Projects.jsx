@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { moreWork, projects } from "../data";
 import { ArrowUpRightIcon, GitHubIcon } from "./Icons";
 import Reveal from "./Reveal";
@@ -33,7 +33,7 @@ const Card = ({ p }) => {
 
   return (
     <div style={{ perspective: 900 }} className="h-full">
-      <motion.a
+      <m.a
         href={p.url}
         target="_blank"
         rel="noopener noreferrer"
@@ -65,7 +65,7 @@ const Card = ({ p }) => {
             <p className="relative mt-4 border-t border-zinc-200 pt-4 font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
               {p.stack.join(" · ")}
             </p>
-      </motion.a>
+      </m.a>
     </div>
   );
 };

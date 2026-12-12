@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { m, useScroll, useSpring } from "motion/react";
 import { experience } from "../data";
 import Reveal from "./Reveal";
 import Section from "./Section";
@@ -10,7 +10,7 @@ const Rail = ({ target }) => {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
   return (
     <div className="absolute -left-px bottom-0 top-0 hidden w-px bg-zinc-200 md:block dark:bg-zinc-800" aria-hidden="true">
-      <motion.div style={{ scaleY }} className="h-full origin-top bg-gradient-to-b from-emerald-500 to-sky-500" />
+      <m.div style={{ scaleY }} className="h-full origin-top bg-gradient-to-b from-emerald-500 to-sky-500" />
     </div>
   );
 };

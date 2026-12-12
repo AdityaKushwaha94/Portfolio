@@ -14,6 +14,21 @@ const Header = () => {
   const [active, setActive] = useState("");
   const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  // Close the mobile menu on Escape or when the viewport grows past the breakpoint.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onMq = () => mq.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [open]);
 
   useEffect(() => {
     let frame = 0;
@@ -49,7 +64,7 @@ const Header = () => {
   return (
     <header
       className={`sticky top-0 z-30 border-b backdrop-blur transition-colors duration-300 ${
-        scrolled
+        scrolled || open
           ? "border-zinc-200/80 bg-white/80 dark:border-zinc-800/80 dark:bg-zinc-950/80"
           : "border-transparent bg-white/0 dark:bg-zinc-950/0"
       }`}
@@ -86,8 +101,42 @@ const Header = () => {
             <DownloadIcon width={15} height={15} className="transition-transform duration-200 group-hover:translate-y-0.5" />
             Resume
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 md:hidden dark:border-zinc-700 dark:text-zinc-300"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /> : <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />}
+            </svg>
+          </button>
         </nav>
       </div>
+      {open && (
+        <nav id="mobile-nav" aria-label="Sections" className="container-page border-t border-zinc-200 pb-4 pt-2 md:hidden dark:border-zinc-800">
+          <ul className="grid gap-1">
+            {nav.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setOpen(false)}
+                  aria-current={active === item.id ? "true" : undefined}
+                  className={`block rounded-md px-3 py-2.5 text-base transition-colors ${
+                    active === item.id
+                      ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+                      : "text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-900/60"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <div className="absolute inset-x-0 bottom-[-1px] h-0.5" aria-hidden="true">
         <div className="h-full origin-left bg-gradient-to-r from-emerald-500 to-sky-500" style={{ transform: `scaleX(${progress})` }} />
       </div>
