@@ -102,6 +102,15 @@ export const projects = [
     url: "https://github.com/AdityaKushwaha94/llm-eval-observability",
   },
   {
+    name: "Finance Dashboard Backend",
+    kind: "Access-controlled API",
+    stack: ["TypeScript", "Express", "MongoDB", "Zod", "JWT"],
+    description:
+      "Layered REST backend for a finance dashboard: viewer, analyst and admin roles, active and inactive users, filtered record CRUD, summary and analytics endpoints, Zod validation and structured error handling.",
+    highlights: ["Role-based access", "Analytics APIs", "Layered architecture"],
+    url: "https://github.com/AdityaKushwaha94/Finance_Data_Processing_and_Access_Control_Backend",
+  },
+  {
     name: "OSCC Detection",
     kind: "Medical imaging",
     stack: ["Python", "TensorFlow", "VGG16"],
@@ -109,6 +118,15 @@ export const projects = [
       "Fine-tuned VGG16 for oral squamous cell carcinoma histopathology classification with a reproducible, two-phase transfer-learning pipeline, reaching 96% test accuracy.",
     highlights: ["96% test accuracy", "Provisional patent filed"],
     url: "https://github.com/AdityaKushwaha94/oscc-detection",
+  },
+  {
+    name: "Card Fraud Detection",
+    kind: "Imbalanced classification",
+    stack: ["Python", "scikit-learn", "imbalanced-learn"],
+    description:
+      "Random Forest over 284,807 transactions where fraud is a tiny fraction. SMOTE is applied to the training split only so evaluation stays honest, with hyperparameters tuned by grid search.",
+    highlights: ["SMOTE on train only", "Grid search", "284,807 transactions"],
+    url: "https://github.com/AdityaKushwaha94/Riskanalysis",
   },
 ];
 
@@ -139,4 +157,55 @@ export const achievements = [
   "Grid 6.0 (Flipkart): shipped a full-stack solution.",
   "Google Developer Student Club winner, 2023.",
   "Presented on software and AI standardisation at a Bureau of Indian Standards forum.",
+];
+
+export const stats = [
+  { value: 200, suffix: "K+", label: "Users on Provue.ai" },
+  { value: 20, suffix: "+", label: "LLM agent tools shipped" },
+  { value: 15, prefix: "₹", suffix: "K", label: "AWS spend cut per month" },
+  { value: 9.69, decimals: 2, label: "CGPA out of 10" },
+];
+
+export const marquee = [
+  "TypeScript", "Node.js", "PostgreSQL", "Redis", "Prisma", "Mastra", "Express", "Bun", "AWS", "Docker",
+  "gVisor", "Electron", "FastAPI", "Python", "MongoDB", "SSE", "Zod", "Turborepo",
+];
+
+export const focus = [
+  {
+    title: "Crash-safe by design",
+    body: "Lease-fenced workers, atomic claims and append-only journals, so a killed run resumes exactly where it stopped without repeating work.",
+    proof: "Mettle · Ghidorah",
+  },
+  {
+    title: "Idempotent money paths",
+    body: "Collision-safe reward claims, per-turn credit accounting and settlement logic that holds up under retries and concurrency.",
+    proof: "Provue.ai billing and games",
+  },
+  {
+    title: "Verified, not claimed",
+    body: "Host-owned proof oracles and LLM-judge pipelines check what AI systems say instead of trusting them.",
+    proof: "Mettle · llm-eval-observability",
+  },
+];
+
+export const moreWork = [
+  {
+    name: "Credit Card Approval",
+    note: "XGBoost with 3-fold CV and early stopping on merged application and credit records. The README states the label-leakage limitation openly.",
+    stack: ["Python", "XGBoost", "pandas"],
+    url: "https://github.com/AdityaKushwaha94/Credit-Card-Approval-Prediction",
+  },
+  {
+    name: "Fake News Detection",
+    note: "TF-IDF plus logistic regression baseline. Documents why scores on this dataset partly reflect publisher style, not truthfulness.",
+    stack: ["Python", "scikit-learn"],
+    url: "https://github.com/AdityaKushwaha94/Fake_news-detection",
+  },
+  {
+    name: "EvalMate",
+    note: "AI-assisted interview platform for a DRDO problem statement (PS 1653), Smart India Hackathon 2023: role-based access, scheduling and AI analysis of responses.",
+    stack: ["React", "Node.js", "MongoDB", "Python"],
+    url: "https://github.com/AdityaKushwaha94/EvalMate",
+  },
 ];

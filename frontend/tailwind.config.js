@@ -21,6 +21,7 @@ export default {
           from: { opacity: "0", transform: "translateY(55%)", filter: "blur(6px)" },
           to: { opacity: "1", transform: "none", filter: "blur(0)" },
         },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         drift: {
           "0%, 100%": { transform: "translate(0, 0) scale(1)" },
           "50%": { transform: "translate(40px, -24px) scale(1.12)" },
@@ -30,6 +31,7 @@ export default {
         "fade-up": "fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both",
         "scale-in": "scale-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both",
         "word-in": "word-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        marquee: "marquee 40s linear infinite",
         drift: "drift 18s ease-in-out infinite",
         "drift-reverse": "drift 24s ease-in-out infinite reverse",
         "spin-slow": "spin 9s linear infinite",
