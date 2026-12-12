@@ -131,14 +131,28 @@ export const projects = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL"] },
+  {
+    group: "Languages",
+    blurb: "TypeScript first; Python for evaluation and ML work.",
+    usedIn: "Provue.ai · Mettle · llm-eval",
+    items: ["TypeScript", "JavaScript", "Python", "SQL"],
+  },
   {
     group: "Backend",
+    blurb: "APIs, data stores and the async work behind them.",
+    usedIn: "Provue.ai · PulseOps · Finance backend",
     items: ["Node.js", "Express", "Prisma", "PostgreSQL", "MongoDB", "Redis", "REST", "SSE / WebSockets", "JWT", "Zod", "Job queues & workers"],
   },
-  { group: "AI systems", items: ["Mastra", "LangChain / LangGraph", "OpenRouter", "LLM agent tooling", "Evaluation harnesses", "TensorFlow"] },
+  {
+    group: "AI systems",
+    blurb: "Agent tooling, and ways to check what agents claim.",
+    usedIn: "Mettle · Ghidorah · llm-eval",
+    items: ["Mastra", "LangChain / LangGraph", "OpenRouter", "LLM agent tooling", "Evaluation harnesses", "TensorFlow"],
+  },
   {
     group: "Infra & tools",
+    blurb: "Shipping, sandboxing and watching it run.",
+    usedIn: "PulseOps · Mettle · Provue.ai",
     items: ["AWS (EC2, S3, Lambda, SSM, Cost Explorer)", "Docker", "gVisor", "GitHub Actions", "Electron", "Bun", "Turborepo", "Git", "Linux"],
   },
 ];
@@ -192,6 +206,69 @@ export const moreWork = [
 // Architecture diagrams. Facts come from each project's own README and docs.
 // Nodes are placed on a 760 x 300 canvas; edges run between node centres.
 export const systems = [
+  {
+    id: "provue",
+    name: "Provue.ai",
+    kind: "Consumer AI platform",
+    summary: "Chat, games and credits for 200K+ users, built so money and rewards stay correct under retries and concurrency.",
+    url: "https://provue.ai",
+    linkLabel: "provue.ai",
+    nodes: [
+      { id: "users", x: 10, y: 40, w: 150, label: "Users", sub: "200K+ · chat + games", type: "client", note: "Consumers chatting with AI personas and playing multiplayer games." },
+      { id: "api", x: 210, y: 40, w: 150, label: "API", sub: "TypeScript · Express", type: "service", note: "Group chat, access control and RBAC across skills. Stale queued turns are superseded so a persona answers only the latest message." },
+      { id: "agents", x: 410, y: 40, w: 160, label: "Mastra agents", sub: "20+ tools · SSE", type: "service", note: "More than 20 LLM tools: text-to-speech, image generation, knowledge-base stock verdicts and PDF reports, all streamed over SSE." },
+      { id: "worker", x: 610, y: 40, w: 140, label: "Queue worker", sub: "Redis · music gen", type: "worker", note: "Async music generation runs on a Redis queue and worker, off the chat path." },
+      { id: "billing", x: 10, y: 190, w: 150, label: "Credits · billing", sub: "per-turn accounting", type: "service", note: "Accounts for messages, tool calls and audio per turn, with INR cost per interaction, weekly free credits and wallet history." },
+      { id: "games", x: 210, y: 190, w: 150, label: "Games", sub: "lobbies · settlement", type: "service", note: "Lobbies, matchmaking, entry tiers, scoring, settlement and leaderboards. Reward claims use idempotent bulk inserts so concurrent claims cannot collide." },
+      { id: "pg", x: 410, y: 190, w: 160, label: "PostgreSQL", sub: "Prisma · rollups", type: "store", note: "Source of truth. Per-(persona, user, day) rollups replace per-request aggregation, with covering indexes and denormalised credit counters." },
+      { id: "analytics", x: 610, y: 190, w: 140, label: "Analytics", sub: "15+ endpoints", type: "service", note: "Retention and payment dashboard endpoints reading from the rollups." },
+    ],
+    edges: [
+      { from: "users", to: "api" },
+      { from: "api", to: "agents", label: "turns" },
+      { from: "agents", to: "worker", label: "jobs" },
+      { from: "agents", to: "pg", label: "usage" },
+      { from: "api", to: "games" },
+      { from: "games", to: "pg" },
+      { from: "billing", to: "api" },
+      { from: "pg", to: "analytics" },
+    ],
+    decisions: [
+      ["Aggregate once, not per request", "Per-(persona, user, day) rollups and covering indexes cut AWS spend by Rs 15K a month."],
+      ["Rewards that cannot collide", "Idempotent bulk inserts make claims safe under concurrency; wrong-winner and draw settlement bugs were fixed in production."],
+      ["Only the latest message answers", "Superseding stale queued turns stops a persona replying to something the user already moved past."],
+    ],
+  },
+  {
+    id: "mettle",
+    name: "Mettle",
+    kind: "Security-review agent",
+    summary: "An autonomous code-review and penetration-testing agent where the agent is never allowed to certify its own findings.",
+    nodes: [
+      { id: "code", x: 10, y: 40, w: 150, label: "Codebase", sub: "scoped target", type: "client", note: "The code under review, bounded by scope limits." },
+      { id: "matrix", x: 210, y: 40, w: 150, label: "Coverage matrix", sub: "surface × vuln class", type: "service", note: "Forces review across a surface by vulnerability-class matrix: 171 cells on a 256-file codebase instead of a roughly 1,440-cell cross product." },
+      { id: "agent", x: 410, y: 40, w: 160, label: "Agent run", sub: "durable · budgeted", type: "service", note: "Lease-fenced worker ownership, atomic conditional claims and content-addressed dedup keys, so a SIGKILLed worker resumes without duplicating dispatched work." },
+      { id: "scan", x: 610, y: 40, w: 140, label: "Scanners", sub: "gVisor · allow-listed", type: "worker", note: "Semgrep, CodeQL, Gitleaks, OSV, Nuclei, ZAP, SQLMap, ffuf and Joern behind tool allow-lists, in gVisor sandboxes with no raw network access." },
+      { id: "gh", x: 10, y: 190, w: 150, label: "GitHub scanning", sub: "SARIF", type: "external", note: "Confirmed findings publish to GitHub code scanning as SARIF." },
+      { id: "oracle", x: 210, y: 190, w: 150, label: "Proof oracles", sub: "host-owned", type: "store", note: "The host, not the agent, decides if a finding is real: a side effect needs a host-chosen random marker, XXE and SSTI need a secret the target never sees, and a C/C++ bug needs AddressSanitizer to blame the reviewed source." },
+      { id: "journal", x: 410, y: 190, w: 160, label: "Journal", sub: "append-only", type: "store", note: "An append-only record of the run, which is what makes crash recovery exact." },
+      { id: "budget", x: 610, y: 190, w: 140, label: "Budget limits", sub: "tokens · steps · USD", type: "service", note: "Per-run token, step, wall-clock and USD limits with integer nano-USD reservation, reconciled against the provider. Unknown cost is recorded as unknown, never zero." },
+    ],
+    edges: [
+      { from: "code", to: "matrix" },
+      { from: "matrix", to: "agent", label: "cells" },
+      { from: "agent", to: "scan", label: "tools" },
+      { from: "agent", to: "journal", label: "append" },
+      { from: "agent", to: "oracle", label: "claims" },
+      { from: "oracle", to: "gh", label: "confirmed" },
+      { from: "agent", to: "budget", label: "reserve" },
+    ],
+    decisions: [
+      ["The agent cannot certify itself", "Findings count only when host-owned evidence appears, which the target cannot forge."],
+      ["Coverage you can count", "A forced matrix makes review coverage measurable instead of hoped for."],
+      ["Unknown cost is not zero", "Nano-USD reservation and provider reconciliation keep limits honest when a cost is not yet known."],
+    ],
+  },
   {
     id: "pulseops",
     name: "PulseOps",
