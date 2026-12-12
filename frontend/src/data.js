@@ -166,28 +166,7 @@ export const stats = [
   { value: 9.69, decimals: 2, label: "CGPA out of 10" },
 ];
 
-export const marquee = [
-  "TypeScript", "Node.js", "PostgreSQL", "Redis", "Prisma", "Mastra", "Express", "Bun", "AWS", "Docker",
-  "gVisor", "Electron", "FastAPI", "Python", "MongoDB", "SSE", "Zod", "Turborepo",
-];
 
-export const focus = [
-  {
-    title: "Crash-safe by design",
-    body: "Lease-fenced workers, atomic claims and append-only journals, so a killed run resumes exactly where it stopped without repeating work.",
-    proof: "Mettle · Ghidorah",
-  },
-  {
-    title: "Idempotent money paths",
-    body: "Collision-safe reward claims, per-turn credit accounting and settlement logic that holds up under retries and concurrency.",
-    proof: "Provue.ai billing and games",
-  },
-  {
-    title: "Verified, not claimed",
-    body: "Host-owned proof oracles and LLM-judge pipelines check what AI systems say instead of trusting them.",
-    proof: "Mettle · llm-eval-observability",
-  },
-];
 
 export const moreWork = [
   {
@@ -207,5 +186,97 @@ export const moreWork = [
     note: "AI-assisted interview platform for a DRDO problem statement (PS 1653), Smart India Hackathon 2023: role-based access, scheduling and AI analysis of responses.",
     stack: ["React", "Node.js", "MongoDB", "Python"],
     url: "https://github.com/AdityaKushwaha94/EvalMate",
+  },
+];
+
+// Architecture diagrams. Facts come from each project's own README and docs.
+// Nodes are placed on a 760 x 300 canvas; edges run between node centres.
+export const systems = [
+  {
+    id: "pulseops",
+    name: "PulseOps",
+    kind: "Host monitoring",
+    summary: "Stateless API replicas, PostgreSQL as the source of truth, Redis for state that is cheap to lose.",
+    url: "https://github.com/AdityaKushwaha94/pulseops",
+    nodes: [
+      { id: "agent", x: 10, y: 40, w: 160, label: "Host agent", sub: "CPU · memory · disk", type: "client", note: "Samples every 15 s with bounded timeouts and exponential backoff. HTTPS is required outside localhost." },
+      { id: "api", x: 300, y: 40, w: 170, label: "API replicas", sub: "stateless · Express", type: "service", note: "Validates samples, enforces sessions and RBAC, serves readiness probes and Prometheus metrics. Any replica can serve any request." },
+      { id: "pg", x: 590, y: 40, w: 160, label: "PostgreSQL", sub: "source of truth", type: "store", note: "Metrics are range-partitioned by UTC day. Alert thresholds are evaluated inside the same transaction that stores the sample." },
+      { id: "ui", x: 10, y: 190, w: 160, label: "Dashboard · Electron", sub: "live over SSE", type: "client", note: "Browser dashboard and an Electron client for Windows, macOS and Linux. The desktop client accepts only HTTPS remote servers." },
+      { id: "redis", x: 300, y: 190, w: 170, label: "Redis", sub: "limits · cache · pub/sub", type: "store", note: "Shared rate limits, short-lived dashboard caches and Pub/Sub fanout of alert changes to every replica's SSE streams. Losing it never loses data." },
+      { id: "worker", x: 590, y: 190, w: 160, label: "Retention worker", sub: "partition maintenance", type: "worker", note: "Creates upcoming day partitions and removes expired ones, so retention never scans or deletes row by row." },
+    ],
+    edges: [
+      { from: "agent", to: "api", label: "one-time token" },
+      { from: "api", to: "pg", label: "transaction" },
+      { from: "api", to: "redis", label: "cache" },
+      { from: "redis", to: "ui", label: "SSE fanout" },
+      { from: "worker", to: "pg", label: "partitions" },
+    ],
+    decisions: [
+      ["Stateless API, Postgres decides", "Replicas hold no state, so scaling out is adding a process. Redis only holds what is safe to lose."],
+      ["Partition by UTC day", "Retention becomes removing a whole partition instead of a large delete."],
+      ["Revocable credentials", "Agents enrol with one-time tokens that can be rotated; browser sessions can be revoked."],
+    ],
+  },
+  {
+    id: "ghidorah",
+    name: "Ghidorah",
+    kind: "Durable agent runs",
+    summary: "Open-source proof of concept of the Mettle run layer: a run survives a SIGKILL and resumes without repeating work.",
+    url: "https://github.com/AdityaKushwaha94/Ghidorah",
+    nodes: [
+      { id: "client", x: 10, y: 40, w: 150, label: "Client", sub: "HTTP + SSE", type: "client", note: "A portable authenticated client. It folds ordered events through a reducer to rebuild run state." },
+      { id: "api", x: 210, y: 40, w: 150, label: "Run API", sub: "validated · idempotent", type: "service", note: "Validates the request and binds it to an authority. Starting a run is idempotent." },
+      { id: "exec", x: 410, y: 40, w: 160, label: "Executor", sub: "allow-list · budgets", type: "service", note: "Runs only allow-listed tools under budgets. An action with an uncertain outcome is rejected, never retried blindly." },
+      { id: "mastra", x: 610, y: 40, w: 140, label: "Mastra loop", sub: "model + tools", type: "external", note: "Mastra supplies the model and tool loop. The harness owns everything around it." },
+      { id: "events", x: 210, y: 190, w: 150, label: "Ordered events", sub: "to the frontend", type: "service", note: "Events are emitted in order so a client can reconnect and reduce to the same state." },
+      { id: "journal", x: 410, y: 190, w: 180, label: "Append-only journal", sub: "PostgreSQL · lease-fenced", type: "store", note: "Every action is journaled. Checkpoints are fenced by lease so a stale worker cannot write after losing ownership." },
+      { id: "gateway", x: 610, y: 190, w: 140, label: "Model gateway", sub: "provider-neutral", type: "external", note: "A provider-neutral gateway with an OpenRouter transport. Dispatches go through the journal." },
+    ],
+    edges: [
+      { from: "client", to: "api", label: "start run" },
+      { from: "api", to: "exec" },
+      { from: "exec", to: "mastra" },
+      { from: "exec", to: "journal", label: "append" },
+      { from: "mastra", to: "gateway" },
+      { from: "journal", to: "events" },
+      { from: "events", to: "client", label: "SSE" },
+    ],
+    decisions: [
+      ["Ownership by lease, fenced at write", "A worker that lost its lease cannot checkpoint, so two workers never both think they own a run."],
+      ["Uncertain means stop", "If an action may or may not have happened, the run refuses it instead of guessing and duplicating a side effect."],
+      ["Prove it by killing it", "10 recovery tests, worker-kill integration tests, a dump-and-restore drill and 100 deterministic evals."],
+    ],
+  },
+  {
+    id: "eval",
+    name: "LLM Eval",
+    kind: "Observability backend",
+    summary: "Other LLM apps send traces; scoring happens off the request path so a slow judge never blocks them.",
+    url: "https://github.com/AdityaKushwaha94/llm-eval-observability",
+    nodes: [
+      { id: "app", x: 10, y: 40, w: 150, label: "Your LLM app", sub: "sends traces", type: "client", note: "Posts a prompt, a response and metadata, and gets a 202 straight back." },
+      { id: "api", x: 210, y: 40, w: 150, label: "FastAPI", sub: "POST /traces → 202", type: "service", note: "Persists the trace and enqueues scoring, then returns immediately." },
+      { id: "queue", x: 410, y: 40, w: 150, label: "Redis queue", sub: "RQ", type: "store", note: "Decouples ingest from scoring." },
+      { id: "worker", x: 610, y: 40, w: 140, label: "Worker", sub: "checks + judge", type: "worker", note: "Runs deterministic checks first, then an LLM judge, and writes scores back." },
+      { id: "dash", x: 10, y: 190, w: 150, label: "Dashboard · CI", sub: "GET /apps/*", type: "client", note: "Trends, worst offenders and version-to-version comparison. CI can fail a build on a regression." },
+      { id: "pg", x: 210, y: 190, w: 150, label: "PostgreSQL", sub: "traces + scores", type: "store", note: "Stores traces and scores that the query endpoints aggregate." },
+      { id: "judge", x: 610, y: 190, w: 140, label: "LLM judge", sub: "Claude", type: "external", note: "A model grades responses. Without a key the pipeline still runs and records a neutral score with the error." },
+    ],
+    edges: [
+      { from: "app", to: "api", label: "202" },
+      { from: "api", to: "queue", label: "enqueue" },
+      { from: "queue", to: "worker" },
+      { from: "worker", to: "judge" },
+      { from: "api", to: "pg" },
+      { from: "worker", to: "pg", label: "scores" },
+      { from: "dash", to: "pg", label: "query" },
+    ],
+    decisions: [
+      ["Ingest never waits on a judge", "Scoring is queued, so latency and outages in the judge stay off the sender's path."],
+      ["Cheap checks before the judge", "Deterministic checks run first; the LLM is reserved for what rules cannot decide."],
+      ["Quality as a CI signal", "Version-to-version regression detection turns scores into a build gate."],
+    ],
   },
 ];

@@ -1,40 +1,15 @@
-import { useRef } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
 import { experience } from "../data";
 import Reveal from "./Reveal";
 import Section from "./Section";
 
-// Vertical rail that fills as the entry scrolls through the viewport.
-const Rail = ({ target }) => {
-  const { scrollYProgress } = useScroll({ target, offset: ["start 65%", "end 55%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
-  return (
-    <div className="absolute -left-px bottom-0 top-0 hidden w-px bg-zinc-200 md:block dark:bg-zinc-800" aria-hidden="true">
-      <motion.div style={{ scaleY }} className="h-full origin-top bg-gradient-to-b from-emerald-500 to-sky-500" />
-    </div>
-  );
-};
-
 const Job = ({ job, jobIndex }) => {
-  const ref = useRef(null);
-  const current = job.period.includes("Present");
   return (
     <article className="grid gap-6 md:grid-cols-[180px_1fr] md:gap-10">
       <Reveal>
         <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400">{job.period}</p>
         {job.location && <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{job.location}</p>}
       </Reveal>
-      <div ref={ref} className="relative md:pl-8">
-        <Rail target={ref} />
-        <span className="absolute -left-[6px] top-1.5 hidden h-[11px] w-[11px] md:flex" aria-hidden="true">
-        {current && <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50 motion-safe:animate-ping" />}
-        <span
-          className={`relative inline-flex h-[11px] w-[11px] rounded-full ring-4 ring-white dark:ring-zinc-950 ${
-            current ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-700"
-          }`}
-        />
-      </span>
-
+      <div>
       <Reveal delay={80}>
         <h3 className="text-lg font-semibold">
           {job.role} <span className="text-zinc-400 dark:text-zinc-500">·</span> {job.company}

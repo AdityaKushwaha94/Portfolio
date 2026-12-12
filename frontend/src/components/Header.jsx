@@ -4,6 +4,7 @@ import { DownloadIcon } from "./Icons";
 
 const nav = [
   { id: "experience", label: "Experience" },
+  { id: "systems", label: "Systems" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
