@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ak-portfolio-2025.vercel.app/sitemap.xml

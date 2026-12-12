@@ -1,3 +1,4 @@
+import CommandPalette from "./components/CommandPalette";
 import Contact from "./components/Contact";
 import Education from "./components/Education";
 import Experience from "./components/Experience";
@@ -5,6 +6,9 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
+import SmoothScroll from "./components/SmoothScroll";
+import Stats from "./components/Stats";
+import Systems from "./components/Systems";
 import Skills from "./components/Skills";
 
 const App = () => (
@@ -15,10 +19,14 @@ const App = () => (
     >
       Skip to content
     </a>
+    <SmoothScroll />
+    <CommandPalette />
     <Header />
     <main>
       <Hero />
+      <Stats />
       <Experience />
+      <Systems />
       <Projects />
       <Skills />
       <Education />

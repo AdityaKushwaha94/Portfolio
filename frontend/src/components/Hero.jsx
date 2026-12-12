@@ -1,5 +1,6 @@
 import { profile } from "../data";
 import { DownloadIcon, GitHubIcon, LeetCodeIcon, LinkedInIcon, MailIcon, PinIcon } from "./Icons";
+import Parallax from "./Parallax";
 import RotatingText from "./RotatingText";
 
 // Staggered entrance: each step starts a little after the previous one.
@@ -9,8 +10,12 @@ const Hero = () => (
   <section id="top" className="relative overflow-hidden pb-20 pt-14 sm:pb-28 sm:pt-20">
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
       <div className="hero-grid absolute inset-0 motion-safe:animate-[fade-up_1.2s_ease_both]" />
-      <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl motion-safe:animate-drift dark:bg-emerald-500/15" />
-      <div className="absolute -right-16 top-24 h-72 w-72 rounded-full bg-sky-400/15 blur-3xl motion-safe:animate-drift-reverse dark:bg-sky-500/10" />
+      <Parallax distance={90} className="absolute inset-0">
+        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl motion-safe:animate-drift dark:bg-emerald-500/15" />
+      </Parallax>
+      <Parallax distance={190} className="absolute inset-0">
+        <div className="absolute -right-16 top-24 h-72 w-72 rounded-full bg-sky-400/15 blur-3xl motion-safe:animate-drift-reverse dark:bg-sky-500/10" />
+      </Parallax>
     </div>
 
     <div className="container-page relative">

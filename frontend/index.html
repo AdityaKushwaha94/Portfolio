@@ -6,17 +6,76 @@
     <title>Aditya Kushwaha · Backend Engineer</title>
     <meta name="description" content="Aditya Kushwaha is a backend engineer in Mumbai building crash-safe, correct systems in TypeScript, Node.js and PostgreSQL for Provue.ai (200K+ users) and Mettle, an autonomous security-review agent." />
     <meta name="author" content="Aditya Kushwaha" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/icon-192x192.svg" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
 
-    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://ak-portfolio-2025.vercel.app/" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Aditya Kushwaha" />
+    <meta property="og:url" content="https://ak-portfolio-2025.vercel.app/" />
     <meta property="og:title" content="Aditya Kushwaha · Backend Engineer" />
-    <meta property="og:description" content="Backend engineer building crash-safe, correct systems in TypeScript, Node.js and PostgreSQL." />
-    <meta property="og:image" content="/profile.jpg" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:description" content="Backend engineer building crash-safe, correct systems in TypeScript, Node.js and PostgreSQL for Provue.ai (200K+ users) and Mettle." />
+    <meta property="og:image" content="https://ak-portfolio-2025.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aditya Kushwaha, Backend Engineer at Pazago" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aditya Kushwaha · Backend Engineer" />
+    <meta name="twitter:description" content="Backend engineer building crash-safe, correct systems in TypeScript, Node.js and PostgreSQL." />
+    <meta name="twitter:image" content="https://ak-portfolio-2025.vercel.app/og.png" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aditya Kushwaha",
+  "jobTitle": "Backend Engineer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Pazago"
+  },
+  "url": "https://ak-portfolio-2025.vercel.app/",
+  "image": "https://ak-portfolio-2025.vercel.app/profile.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mumbai",
+    "addressCountry": "IN"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Bharati Vidyapeeth Deemed University, Pune"
+  },
+  "knowsAbout": [
+    "Backend engineering",
+    "Distributed systems",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "Redis",
+    "LLM agents"
+  ],
+  "sameAs": [
+    "https://github.com/AdityaKushwaha94",
+    "https://www.linkedin.com/in/aditya-kushwaha-521214254",
+    "https://leetcode.com/u/Aditya_kushwaha_/"
+  ]
+}
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
