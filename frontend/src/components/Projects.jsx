@@ -51,7 +51,7 @@ const Card = ({ p }) => {
               </span>
             </div>
             <h3 className="relative mt-3 text-lg font-semibold">{p.name}</h3>
-            <p className="relative mt-2 flex-1 leading-relaxed text-zinc-600 dark:text-zinc-400">{p.description}</p>
+            <p className="relative mt-2 flex-1 leading-relaxed text-zinc-700 dark:text-zinc-300">{p.description}</p>
             <div className="relative mt-5 flex flex-wrap gap-1.5">
               {p.highlights.map((h) => (
                 <span
@@ -95,7 +95,7 @@ const Projects = () => (
                 {w.name}
                 <ArrowUpRightIcon width={14} height={14} className="text-zinc-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-600" />
               </span>
-              <span className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{w.note}</span>
+              <span className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{w.note}</span>
               <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{w.stack.join(" · ")}</span>
             </a>
           </li>

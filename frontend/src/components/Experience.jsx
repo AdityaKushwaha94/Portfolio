@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { experience } from "../data";
 import Reveal from "./Reveal";
@@ -12,6 +12,38 @@ const Rail = ({ target }) => {
     <div className="absolute -left-px bottom-0 top-0 hidden w-px bg-zinc-200 md:block dark:bg-zinc-800" aria-hidden="true">
       <motion.div style={{ scaleY }} className="h-full origin-top bg-gradient-to-b from-emerald-500 to-sky-500" />
     </div>
+  );
+};
+
+const SHOW = 4;
+
+// First few bullets by default; the rest on demand, so each role scans quickly.
+const Points = ({ points }) => {
+  const [open, setOpen] = useState(false);
+  const list = open ? points : points.slice(0, SHOW);
+  const hidden = points.length - SHOW;
+  return (
+    <>
+      <ul className="mt-3 space-y-3.5">
+        {list.map(([lead, rest]) => (
+          <li key={lead} className="group relative pl-5 leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <span className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-emerald-600 transition-transform duration-200 group-hover:scale-150 dark:bg-emerald-400" aria-hidden="true" />
+            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{lead}</strong>
+            {rest}
+          </li>
+        ))}
+      </ul>
+      {hidden > 0 && (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="mt-4 font-mono text-xs text-emerald-700 hover:underline dark:text-emerald-400"
+        >
+          {open ? "Show fewer" : `Show ${hidden} more`}
+        </button>
+      )}
+    </>
   );
 };
 
@@ -59,23 +91,7 @@ const Job = ({ job, jobIndex }) => {
                 </p>
               </Reveal>
             )}
-            <ul className="mt-3 space-y-2.5">
-              {p.points.map(([lead, rest], k) => (
-                <Reveal
-                  as="li"
-                  key={lead}
-                  delay={k * 70}
-                  className="group relative pl-5 leading-relaxed text-zinc-600 dark:text-zinc-400"
-                >
-                  <span
-                    className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-emerald-600 transition-transform duration-200 group-hover:scale-150 dark:bg-emerald-400"
-                    aria-hidden="true"
-                  />
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{lead}</strong>
-                  {rest}
-                </Reveal>
-              ))}
-            </ul>
+            <Points points={p.points} />
           </div>
         ))}
       </div>

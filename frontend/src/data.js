@@ -357,3 +357,46 @@ export const systems = [
     ],
   },
 ];
+
+// Guided walk-throughs for the "Trace a request" button: edge index into each system's edges.
+export const flows = {
+  provue: [
+    { edge: 0, text: "A user sends a message in a chat or joins a game." },
+    { edge: 1, text: "The API hands the turn to a Mastra agent. Stale queued turns are superseded, so only the latest message is answered." },
+    { edge: 2, text: "A slow tool such as music generation is queued and finished by a worker, off the chat path." },
+    { edge: 3, text: "Usage is accounted per turn: messages, tool calls and audio, against the user's credits." },
+    { edge: 7, text: "Per-persona, per-user, per-day rollups feed 15+ retention and payment endpoints." },
+  ],
+  mettle: [
+    { edge: 0, text: "A codebase is submitted for review within a defined scope." },
+    { edge: 1, text: "The coverage matrix forces review of each surface against each vulnerability class: 171 cells on a 256-file codebase." },
+    { edge: 6, text: "Before spending, the run reserves budget in integer nano-USD; unknown cost is recorded as unknown." },
+    { edge: 2, text: "The agent calls governed scanners that run inside gVisor sandboxes with no raw network access." },
+    { edge: 3, text: "Every action is appended to the journal. If the worker is killed, the run resumes from here." },
+    { edge: 4, text: "The agent claims a finding. It cannot confirm it: a host-owned oracle must see evidence the target cannot forge." },
+    { edge: 5, text: "Only confirmed findings are published to GitHub code scanning as SARIF." },
+  ],
+  pulseops: [
+    { edge: 0, text: "A host agent posts a CPU, memory, disk and load sample using a one-time enrollment token." },
+    { edge: 1, text: "The API validates it and stores it in a day partition, evaluating alert thresholds in the same transaction." },
+    { edge: 2, text: "Short-lived dashboard caches and shared rate limits live in Redis, so every replica agrees." },
+    { edge: 3, text: "An alert change is published through Redis Pub/Sub and reaches every open dashboard over SSE." },
+    { edge: 4, text: "Separately, the retention worker removes expired partitions." },
+  ],
+  ghidorah: [
+    { edge: 0, text: "A client starts a run. The request is validated and bound to an authority, and starting is idempotent." },
+    { edge: 1, text: "The executor admits only allow-listed tools and enforces budgets." },
+    { edge: 2, text: "Mastra runs the model and tool loop for the run." },
+    { edge: 3, text: "Each action is appended to the journal, with checkpoints fenced by lease." },
+    { edge: 5, text: "Journal entries become ordered events." },
+    { edge: 6, text: "The client reduces the event stream over SSE to rebuild the run's state, even after a reconnect." },
+  ],
+  eval: [
+    { edge: 0, text: "An app posts a trace: a prompt, a response and metadata." },
+    { edge: 1, text: "The API stores it and enqueues scoring, then returns 202 straight away." },
+    { edge: 2, text: "A worker picks the job up off the request path." },
+    { edge: 3, text: "Deterministic checks run first, then an LLM judge grades the response." },
+    { edge: 5, text: "Scores are written back next to the trace." },
+    { edge: 6, text: "A dashboard or CI job queries trends and version-to-version regressions." },
+  ],
+};

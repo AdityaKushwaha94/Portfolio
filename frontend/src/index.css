@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    font-size: 106.25%;
+  }
+
   html:not(.lenis) {
     scroll-behavior: smooth;
   }

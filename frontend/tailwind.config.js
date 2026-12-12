@@ -21,6 +21,7 @@ export default {
           from: { opacity: "0", transform: "translateY(55%)", filter: "blur(6px)" },
           to: { opacity: "1", transform: "none", filter: "blur(0)" },
         },
+        nut: { "0%, 100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(42px)" } },
         dash: { to: { strokeDashoffset: "-20" } },
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         drift: {

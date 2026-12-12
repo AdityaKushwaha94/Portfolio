@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { systems } from "../data";
+import { flows, systems } from "../data";
 import { ArrowUpRightIcon } from "./Icons";
 import Reveal from "./Reveal";
 import Section from "./Section";
+import { GearTrain, NutBolt } from "./Mechanics";
 import SystemDiagram from "./SystemDiagram";
 
 const Systems = () => {
@@ -11,7 +12,11 @@ const Systems = () => {
 
   return (
     <Section id="systems" label="Architecture" title="Systems I've designed">
-      <Reveal>
+      <Reveal className="relative">
+        <div className="pointer-events-none absolute -top-36 right-0 hidden items-end gap-4 md:flex" aria-hidden="true">
+          <NutBolt className="h-24 w-auto" />
+          <GearTrain className="h-24 w-auto" />
+        </div>
         <div role="tablist" aria-label="Systems" className="flex flex-wrap gap-2">
           {systems.map((s) => (
             <button
@@ -45,14 +50,14 @@ const Systems = () => {
         </div>
 
         <div className="blueprint mt-6 rounded-2xl border border-zinc-200 p-4 sm:p-6 dark:border-zinc-800">
-          <SystemDiagram key={system.id} system={system} />
+          <SystemDiagram key={system.id} system={{ ...system, flow: flows[system.id] }} />
         </div>
 
         <dl className="mt-8 grid gap-x-8 gap-y-6 md:grid-cols-3">
           {system.decisions.map(([title, why]) => (
             <div key={title}>
               <dt className="font-semibold">{title}</dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{why}</dd>
+              <dd className="mt-1.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{why}</dd>
             </div>
           ))}
         </dl>

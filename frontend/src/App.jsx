@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
+import { BackgroundGears } from "./components/Mechanics";
 import ScrollProgress from "./components/ScrollProgress";
 import SmoothScroll from "./components/SmoothScroll";
 import Stats from "./components/Stats";
@@ -20,6 +21,7 @@ const App = () => (
       Skip to content
     </a>
     <SmoothScroll />
+    <BackgroundGears />
     <ScrollProgress />
     <Header />
     <main>

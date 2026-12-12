@@ -23,7 +23,7 @@ const Skills = () => (
               <h3 className="text-lg font-semibold">{s.group}</h3>
               <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">0{i + 1}</span>
             </div>
-            <p className="relative mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">{s.blurb}</p>
+            <p className="relative mt-1.5 text-sm text-zinc-700 dark:text-zinc-300">{s.blurb}</p>
             <ul className="relative mt-5 flex flex-1 flex-wrap content-start gap-1.5">
               {s.items.map((item) => (
                 <li
