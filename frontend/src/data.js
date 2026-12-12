@@ -4,6 +4,7 @@ export const profile = {
   name: "Aditya Kushwaha",
   role: "Backend Engineer",
   location: "Mumbai, India",
+  relocation: "Open to relocation: Bengaluru, Hyderabad, Pune, NCR",
   email: "adityakuashwaha@gmail.com",
   resume: "/resume.pdf",
   photo: "/profile.jpg",
@@ -11,7 +12,7 @@ export const profile = {
   headlineLead: "I build backend systems that stay correct",
   headlineEndings: ["when things go wrong.", "when a worker crashes.", "when a request retries.", "when an agent makes things up."],
   summary:
-    "Backend engineer at Pazago since March 2026, working on Provue.ai, a consumer AI platform with 200K+ users, and Mettle, an autonomous security-review agent. I work mostly in TypeScript, Node.js and PostgreSQL, on crash-safe agent runs, idempotent billing paths and pipelines that check what AI systems claim.",
+    "Backend engineer at Pazago since March 2026, building Provue.ai, a consumer AI platform serving 200K+ users, and Mettle, an autonomous security-review agent where correctness under crash, budget and scope limits is the product. I work in TypeScript, Node.js and PostgreSQL. B.Tech CS 2026, CGPA 9.69/10.",
   links: {
     github: "https://github.com/AdityaKushwaha94",
     workGithub: "https://github.com/Adityakushwaha947",
@@ -32,11 +33,12 @@ export const experience = [
         name: "Provue.ai",
         tagline: "Consumer AI companion platform, 200K+ users",
         points: [
-          ["Cut AWS spend by ₹15K/month", " with per-(persona, user, day) rollups replacing per-request aggregation, covering indexes, denormalised credit counters and staggered cron windows."],
+          ["Cut AWS spend by ₹15K/month", " with per-(persona, user, day) rollups replacing per-request aggregation, covering indexes, denormalised credit counters, removal of a leaderboard sequential scan and staggered cron windows."],
           ["Own monthly AWS cost attribution", " for a ~$12K/month multi-tenant account across nine business units, rebuilt on cost-allocation tags and live inventory and reconciled against the invoice."],
-          ["Built the multiplayer games subsystem end to end:", " lobbies, matchmaking, scoring, settlement and leaderboards, with reward claims made collision-safe through idempotent bulk inserts."],
+          ["Built the multiplayer games subsystem end to end:", " lobbies, matchmaking, scoring, settlement and leaderboards, with collision-safe reward claims via idempotent bulk inserts, and fixed wrong-winner and draw settlement in production."],
           ["Shipped 20+ LLM agent tools on Mastra,", " including async music generation on a Redis queue and worker, text-to-speech, image generation and PDF reports, all streamed over SSE."],
-          ["Built credits, billing and usage analytics:", " per-turn accounting for messages, tool calls and audio, wallet history, and 15+ retention and payment dashboard endpoints."],
+          ["Built credits, billing and usage analytics:", " per-turn accounting for messages, tool calls and audio, INR cost per interaction, weekly free credits, wallet history, and 15+ retention and payment dashboard endpoints."],
+          ["Hardened group chat and access control:", " superseded stale queued turns so personas answer only the latest message, scoped knowledge to the caller and added RBAC across skills."],
         ],
       },
       {
@@ -46,8 +48,9 @@ export const experience = [
           ["Designed the durable run layer:", " lease-fenced worker ownership, atomic conditional claims and an append-only journal, so a SIGKILLed worker resumes exactly where it stopped."],
           ["Built host-owned proof oracles", " so the agent cannot certify its own findings: side effects, XXE, SSTI and C/C++ memory bugs are confirmed only by evidence the target cannot forge."],
           ["Made review coverage measurable", " with a surface × vulnerability-class matrix: 171 forced cells on a 256-file codebase instead of a ~1,440-cell cross product."],
-          ["Integrated governed scanners", " (Semgrep, CodeQL, Gitleaks, OSV, Nuclei, ZAP, SQLMap, Joern) inside gVisor sandboxes, publishing results to GitHub code scanning as SARIF."],
-          ["Enforced per-run token, step, time and USD limits", " with integer nano-USD reservation, recording unknown cost as unknown rather than zero."],
+          ["Integrated governed scanners", " (Semgrep, CodeQL, Gitleaks, OSV, Nuclei, ZAP, SQLMap, ffuf, Joern) behind tool allow-lists in gVisor sandboxes with no raw network access, publishing results to GitHub code scanning as SARIF."],
+          ["Enforced per-run token, step, time and USD limits", " with integer nano-USD reservation, reconciling against the provider and recording unknown cost as unknown, never zero."],
+          ["Built a capability-evaluation gym", " for security agents: containerised sandbox targets across seven vulnerability categories with automated proof-of-exploit scoring."],
         ],
       },
     ],
@@ -63,7 +66,7 @@ export const experience = [
         name: "",
         tagline: "",
         points: [
-          ["Built REST APIs", " for a skills-assessment platform, added Redis caching on hot read paths, and contributed to CI/CD."],
+          ["Built REST APIs", " in Node.js, Express and MongoDB for a skills-assessment platform, added Redis caching on hot read paths, and contributed to CI/CD."],
         ],
       },
     ],
@@ -71,6 +74,15 @@ export const experience = [
 ];
 
 export const projects = [
+  {
+    name: "PulseOps",
+    kind: "Host monitoring service",
+    stack: ["TypeScript", "PostgreSQL", "Redis", "Electron", "Docker"],
+    description:
+      "Self-hosted host monitoring with stateless API replicas and PostgreSQL as the source of truth: metrics range-partitioned by UTC day with a retention worker, transactional alert thresholds, and Redis for rate limits, dashboard caches and Server-Sent Events fanout. A lightweight agent enrolls with one-time tokens; an Electron client covers Windows, macOS and Linux.",
+    highlights: ["Partitioned metrics", "Prometheus + readiness probes", "Electron desktop client"],
+    url: "https://github.com/AdityaKushwaha94/pulseops",
+  },
   {
     name: "Ghidorah",
     kind: "Durable agent harness",
@@ -94,18 +106,9 @@ export const projects = [
     kind: "Medical imaging",
     stack: ["Python", "TensorFlow", "VGG16"],
     description:
-      "Fine-tuned VGG16 for oral squamous cell carcinoma histopathology classification with a reproducible, two-phase transfer-learning pipeline.",
+      "Fine-tuned VGG16 for oral squamous cell carcinoma histopathology classification with a reproducible, two-phase transfer-learning pipeline, reaching 96% test accuracy.",
     highlights: ["96% test accuracy", "Provisional patent filed"],
     url: "https://github.com/AdityaKushwaha94/oscc-detection",
-  },
-  {
-    name: "EvalMate",
-    kind: "Smart India Hackathon 2023",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Python"],
-    description:
-      "AI-assisted interview platform built for a DRDO problem statement (PS 1653): role-based access, interview scheduling and AI analysis of candidate responses.",
-    highlights: ["SIH 2023", "JWT + RBAC", "NLP scoring"],
-    url: "https://github.com/AdityaKushwaha94/EvalMate",
   },
 ];
 
@@ -118,7 +121,7 @@ export const skills = [
   { group: "AI systems", items: ["Mastra", "LangChain / LangGraph", "OpenRouter", "LLM agent tooling", "Evaluation harnesses", "TensorFlow"] },
   {
     group: "Infra & tools",
-    items: ["AWS (EC2, S3, Lambda, SSM)", "Docker", "gVisor", "GitHub Actions", "Bun", "Turborepo", "Git", "Linux"],
+    items: ["AWS (EC2, S3, Lambda, SSM, Cost Explorer)", "Docker", "gVisor", "GitHub Actions", "Electron", "Bun", "Turborepo", "Git", "Linux"],
   },
 ];
 

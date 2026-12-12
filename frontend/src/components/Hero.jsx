@@ -49,6 +49,10 @@ const Hero = () => (
             {profile.summary}
           </p>
 
+          <p className="mt-3 text-sm text-zinc-500 motion-safe:animate-fade-up dark:text-zinc-400" style={step(3)}>
+            {profile.relocation}
+          </p>
+
           <div className="mt-8 flex flex-wrap items-center gap-3 motion-safe:animate-fade-up" style={step(4)}>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn-primary group">
               <DownloadIcon width={16} height={16} className="transition-transform duration-200 group-hover:translate-y-0.5" />
