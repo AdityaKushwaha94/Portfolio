@@ -6,6 +6,17 @@
     <title>Aditya Kushwaha · Backend Engineer</title>
     <meta name="description" content="Aditya Kushwaha is a backend engineer in Mumbai building crash-safe, correct systems in TypeScript, Node.js and PostgreSQL for Provue.ai (200K+ users) and Mettle, an autonomous security-review agent." />
     <meta name="author" content="Aditya Kushwaha" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icons/icon-192x192.svg" />
     <link rel="manifest" href="/manifest.json" />

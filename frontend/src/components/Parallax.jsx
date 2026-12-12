@@ -1,14 +1,19 @@
-import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { useReducedMotion, useScrollFrame } from "../hooks";
 
-// Moves its children slower than the page, for depth.
+// Moves its children slower than the page, for depth: `distance` px over the first 700 px of scroll.
 const Parallax = ({ distance = 120, className = "", children, ...rest }) => {
+  const ref = useRef(null);
   const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 700], [0, reduce ? 0 : distance]);
+  useScrollFrame(() => {
+    if (!ref.current) return;
+    const y = reduce ? 0 : (Math.min(window.scrollY, 700) / 700) * distance;
+    ref.current.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+  });
   return (
-    <m.div style={{ y }} className={className} {...rest}>
+    <div ref={ref} className={className} {...rest}>
       {children}
-    </m.div>
+    </div>
   );
 };
 

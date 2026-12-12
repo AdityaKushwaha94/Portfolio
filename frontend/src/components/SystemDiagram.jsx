@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "../hooks";
 
 const H = 56;
 const W = 760;
@@ -119,7 +119,13 @@ const SystemDiagram = ({ system }) => {
       </div>
 
       <div className="overflow-x-auto">
-        <svg ref={svgRef} viewBox={`0 0 ${W} ${VH}`} role="group" aria-label={`${system.name} architecture diagram`} className="w-full min-w-[640px] select-none">
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${W} ${VH}`}
+          role="group"
+          aria-label={`${system.name} architecture diagram`}
+          className="w-full min-w-[640px] select-none"
+        >
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 1 L9 5 L0 9 Z" className="fill-zinc-400 dark:fill-zinc-500" />
@@ -136,18 +142,31 @@ const SystemDiagram = ({ system }) => {
             return (
               <g key={`${e.from}-${e.to}-${i}`} className={anyActive && !lit ? "opacity-25 transition-opacity" : "transition-opacity"}>
                 <line
-                  x1={x1} y1={y1} x2={x2} y2={y2}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
                   markerEnd="url(#arrow)"
                   strokeWidth={lit ? 2 : 1.25}
                   className={lit ? "stroke-emerald-500" : "stroke-zinc-300 dark:stroke-zinc-600"}
                 />
                 {!reduce && (
                   <circle r={lit ? 4 : 2.6} className={lit ? "fill-emerald-500" : "fill-emerald-600/70 dark:fill-emerald-400/70"}>
-                    <animateMotion dur={lit ? "1.1s" : `${2.6 + (i % 3) * 0.6}s`} begin={`${-i * 0.7}s`} repeatCount="indefinite" path={path} />
+                    <animateMotion
+                      dur={lit ? "1.1s" : `${2.6 + (i % 3) * 0.6}s`}
+                      begin={`${-i * 0.7}s`}
+                      repeatCount="indefinite"
+                      path={path}
+                    />
                   </circle>
                 )}
                 {e.label && (
-                  <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 8} textAnchor="middle" className="fill-zinc-600 font-mono text-[11px] dark:fill-zinc-400">
+                  <text
+                    x={(x1 + x2) / 2}
+                    y={(y1 + y2) / 2 - 8}
+                    textAnchor="middle"
+                    className="fill-zinc-600 font-mono text-[11px] dark:fill-zinc-400"
+                  >
                     {e.label}
                   </text>
                 )}
@@ -177,15 +196,29 @@ const SystemDiagram = ({ system }) => {
                 className={`cursor-grab outline-none transition-opacity active:cursor-grabbing ${anyActive && !on ? "opacity-60" : ""}`}
               >
                 <rect
-                  x={n.x} y={n.y} width={n.w} height={H} rx="10"
+                  x={n.x}
+                  y={n.y}
+                  width={n.w}
+                  height={H}
+                  rx="10"
                   strokeWidth={on ? 2.25 : 1.4}
                   strokeDasharray={n.type === "external" ? "4 3" : undefined}
                   className={`fill-white dark:fill-zinc-950 ${on ? "stroke-emerald-500" : kindStyle[n.type]}`}
                 />
-                <text x={n.x + n.w / 2} y={n.y + 24} textAnchor="middle" className="fill-zinc-900 text-[13px] font-semibold dark:fill-zinc-100">
+                <text
+                  x={n.x + n.w / 2}
+                  y={n.y + 24}
+                  textAnchor="middle"
+                  className="fill-zinc-900 text-[13px] font-semibold dark:fill-zinc-100"
+                >
                   {n.label}
                 </text>
-                <text x={n.x + n.w / 2} y={n.y + 42} textAnchor="middle" className="fill-zinc-600 font-mono text-[10.5px] dark:fill-zinc-400">
+                <text
+                  x={n.x + n.w / 2}
+                  y={n.y + 42}
+                  textAnchor="middle"
+                  className="fill-zinc-600 font-mono text-[10.5px] dark:fill-zinc-400"
+                >
                   {n.sub}
                 </text>
               </g>

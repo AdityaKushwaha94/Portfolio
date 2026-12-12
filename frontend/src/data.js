@@ -31,6 +31,7 @@ export const experience = [
     products: [
       {
         name: "Provue.ai",
+        url: "https://provue.ai",
         tagline: "Consumer AI companion platform, 200K+ users",
         points: [
           ["Cut AWS spend by ₹15K/month", " with per-(persona, user, day) rollups replacing per-request aggregation, covering indexes, denormalised credit counters, removal of a leaderboard sequential scan and staggered cron windows."],
@@ -43,6 +44,7 @@ export const experience = [
       },
       {
         name: "Mettle",
+        url: "https://mettlelabs.ai",
         tagline: "Autonomous code-review and penetration-testing agent",
         points: [
           ["Designed the durable run layer:", " lease-fenced worker ownership, atomic conditional claims and an append-only journal, so a SIGKILLed worker resumes exactly where it stopped."],
@@ -244,6 +246,8 @@ export const systems = [
     name: "Mettle",
     kind: "Security-review agent",
     summary: "An autonomous code-review and penetration-testing agent where the agent is never allowed to certify its own findings.",
+    url: "https://mettlelabs.ai",
+    linkLabel: "mettlelabs.ai",
     nodes: [
       { id: "code", x: 10, y: 40, w: 150, label: "Codebase", sub: "scoped target", type: "client", note: "The code under review, bounded by scope limits." },
       { id: "matrix", x: 210, y: 40, w: 150, label: "Coverage matrix", sub: "surface × vuln class", type: "service", note: "Forces review across a surface by vulnerability-class matrix: 171 cells on a 256-file codebase instead of a roughly 1,440-cell cross product." },

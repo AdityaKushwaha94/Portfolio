@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data";
+import { openPalette } from "./CommandPalette";
 import { DownloadIcon } from "./Icons";
+import ThemeToggle from "./ThemeToggle";
+
+const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 const nav = [
   { id: "experience", label: "Experience" },
@@ -45,10 +49,9 @@ const Header = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     // A section counts as current while it crosses the middle of the viewport.
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
+    const observer = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), {
+      rootMargin: "-45% 0px -50% 0px",
+    });
     ["top", ...nav.map((n) => n.id)].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -97,7 +100,16 @@ const Header = () => {
               />
             </a>
           ))}
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn-secondary group ml-2 px-3 py-1.5">
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Open command menu"
+            className="ml-2 hidden items-center gap-1 rounded-md border border-zinc-200 px-2 py-1 font-mono text-[11px] text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-900 lg:inline-flex dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
+          >
+            {MAC ? "⌘" : "Ctrl"} K
+          </button>
+          <ThemeToggle />
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn-secondary group ml-1 px-3 py-1.5">
             <DownloadIcon width={15} height={15} className="transition-transform duration-200 group-hover:translate-y-0.5" />
             Resume
           </a>
@@ -109,14 +121,27 @@ const Header = () => {
             aria-label={open ? "Close menu" : "Open menu"}
             className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 md:hidden dark:border-zinc-700 dark:text-zinc-300"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               {open ? <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /> : <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />}
             </svg>
           </button>
         </nav>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Sections" className="container-page border-t border-zinc-200 pb-4 pt-2 md:hidden dark:border-zinc-800">
+        <nav
+          id="mobile-nav"
+          aria-label="Sections"
+          className="container-page border-t border-zinc-200 pb-4 pt-2 md:hidden dark:border-zinc-800"
+        >
           <ul className="grid gap-1">
             {nav.map((item) => (
               <li key={item.id}>

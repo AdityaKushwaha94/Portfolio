@@ -18,7 +18,10 @@ const Skills = () => (
             onMouseMove={trackCursor}
             className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 p-6 transition-colors duration-300 hover:border-emerald-500/40 dark:border-zinc-800 dark:hover:border-emerald-400/30"
           >
-            <div className="spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+            <div
+              className="spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              aria-hidden="true"
+            />
             <div className="relative flex items-baseline justify-between gap-4">
               <h3 className="text-lg font-semibold">{s.group}</h3>
               <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">0{i + 1}</span>

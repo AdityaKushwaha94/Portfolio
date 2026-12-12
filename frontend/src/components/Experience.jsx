@@ -1,16 +1,28 @@
 import { useRef, useState } from "react";
-import { m, useScroll, useSpring } from "motion/react";
+import { useScrollFrame } from "../hooks";
 import { experience } from "../data";
 import Reveal from "./Reveal";
 import Section from "./Section";
 
-// Vertical rail that fills as the entry scrolls through the viewport.
+// Vertical rail that fills as the entry scrolls through the viewport:
+// empty when its top reaches 65% of the viewport, full when its bottom reaches 55%.
 const Rail = ({ target }) => {
-  const { scrollYProgress } = useScroll({ target, offset: ["start 65%", "end 55%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const fill = useRef(null);
+  useScrollFrame(() => {
+    const el = target.current;
+    if (!el || !fill.current) return;
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (0.65 * vh - r.top) / (r.height + 0.1 * vh)));
+    fill.current.style.transform = `scaleY(${p.toFixed(4)})`;
+  });
   return (
     <div className="absolute -left-px bottom-0 top-0 hidden w-px bg-zinc-200 md:block dark:bg-zinc-800" aria-hidden="true">
-      <m.div style={{ scaleY }} className="h-full origin-top bg-gradient-to-b from-emerald-500 to-sky-500" />
+      <div
+        ref={fill}
+        style={{ transform: "scaleY(0)" }}
+        className="h-full origin-top bg-gradient-to-b from-emerald-500 to-sky-500 transition-transform duration-300 ease-out motion-reduce:transition-none"
+      />
     </div>
   );
 };
@@ -27,7 +39,10 @@ const Points = ({ points }) => {
       <ul className="mt-3 space-y-3.5">
         {list.map(([lead, rest]) => (
           <li key={lead} className="group relative pl-5 leading-relaxed text-zinc-700 dark:text-zinc-300">
-            <span className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-emerald-600 transition-transform duration-200 group-hover:scale-150 dark:bg-emerald-400" aria-hidden="true" />
+            <span
+              className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-emerald-600 transition-transform duration-200 group-hover:scale-150 dark:bg-emerald-400"
+              aria-hidden="true"
+            />
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{lead}</strong>
             {rest}
           </li>
@@ -59,43 +74,55 @@ const Job = ({ job, jobIndex }) => {
       <div ref={ref} className="relative md:pl-8">
         <Rail target={ref} />
         <span className="absolute -left-[6px] top-1.5 hidden h-[11px] w-[11px] md:flex" aria-hidden="true">
-        {current && <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50 motion-safe:animate-ping" />}
-        <span
-          className={`relative inline-flex h-[11px] w-[11px] rounded-full ring-4 ring-white dark:ring-zinc-950 ${
-            current ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-700"
-          }`}
-        />
-      </span>
+          {current && (
+            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50 motion-safe:animate-ping" />
+          )}
+          <span
+            className={`relative inline-flex h-[11px] w-[11px] rounded-full ring-4 ring-white dark:ring-zinc-950 ${
+              current ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-700"
+            }`}
+          />
+        </span>
 
-      <Reveal delay={80}>
-        <h3 className="text-lg font-semibold">
-          {job.role} <span className="text-zinc-400 dark:text-zinc-500">·</span> {job.company}
-        </h3>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {job.stack.map((t) => (
-            <span key={t} className="chip">
-              {t}
-            </span>
+        <Reveal delay={80}>
+          <h3 className="text-lg font-semibold">
+            {job.role} <span className="text-zinc-400 dark:text-zinc-500">·</span> {job.company}
+          </h3>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {job.stack.map((t) => (
+              <span key={t} className="chip">
+                {t}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="mt-6 space-y-8">
+          {job.products.map((p, i) => (
+            <div key={p.name || `${jobIndex}-${i}`}>
+              {p.name && (
+                <Reveal>
+                  <p className="font-medium">
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-emerald-500 dark:decoration-zinc-700"
+                      >
+                        {p.name}
+                      </a>
+                    ) : (
+                      p.name
+                    )}
+                    <span className="font-normal text-zinc-500 dark:text-zinc-400"> — {p.tagline}</span>
+                  </p>
+                </Reveal>
+              )}
+              <Points points={p.points} />
+            </div>
           ))}
         </div>
-      </Reveal>
-
-      <div className="mt-6 space-y-8">
-        {job.products.map((p, i) => (
-          <div key={p.name || `${jobIndex}-${i}`}>
-            {p.name && (
-              <Reveal>
-                <p className="font-medium">
-                  {p.name}
-                  <span className="font-normal text-zinc-500 dark:text-zinc-400"> — {p.tagline}</span>
-                </p>
-              </Reveal>
-            )}
-            <Points points={p.points} />
-          </div>
-        ))}
-      </div>
-
       </div>
     </article>
   );

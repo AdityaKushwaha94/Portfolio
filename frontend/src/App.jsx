@@ -1,4 +1,4 @@
-import { LazyMotion, domAnimation } from "motion/react";
+import CommandPalette from "./components/CommandPalette";
 import Contact from "./components/Contact";
 import Education from "./components/Education";
 import Experience from "./components/Experience";
@@ -12,7 +12,7 @@ import Systems from "./components/Systems";
 import Skills from "./components/Skills";
 
 const App = () => (
-  <LazyMotion features={domAnimation} strict>
+  <>
     <a
       href="#experience"
       className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-zinc-900 focus:px-3 focus:py-2 focus:text-white"
@@ -20,6 +20,7 @@ const App = () => (
       Skip to content
     </a>
     <SmoothScroll />
+    <CommandPalette />
     <Header />
     <main>
       <Hero />
@@ -32,7 +33,7 @@ const App = () => (
       <Contact />
     </main>
     <Footer />
-  </LazyMotion>
+  </>
 );
 
 export default App;

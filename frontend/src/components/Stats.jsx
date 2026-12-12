@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "../hooks";
 import { stats } from "../data";
 import Reveal from "./Reveal";
 
 const Counter = ({ value, decimals = 0, prefix = "", suffix = "" }) => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -13,13 +12,33 @@ const Counter = ({ value, decimals = 0, prefix = "", suffix = "" }) => {
     const write = (v) => {
       el.textContent = `${prefix}${v.toFixed(decimals)}${suffix}`;
     };
-    if (!inView || reduce) {
-      write(reduce ? value : 0);
+    if (reduce || !("IntersectionObserver" in window)) {
+      write(value);
       return undefined;
     }
-    const controls = animate(0, value, { duration: 1.6, ease: [0.2, 0.7, 0.2, 1], onUpdate: write });
-    return () => controls.stop();
-  }, [inView, reduce, value, decimals, prefix, suffix]);
+    write(0);
+    let frame = 0;
+    // Count up with an ease-out curve the first time the number scrolls into view.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const tick = (now) => {
+          const k = Math.min(1, (now - start) / 1600);
+          write(value * (1 - (1 - k) ** 3));
+          if (k < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { rootMargin: "0px 0px -40px 0px" },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [reduce, value, decimals, prefix, suffix]);
 
   return <span ref={ref} aria-label={`${prefix}${value}${suffix}`} />;
 };

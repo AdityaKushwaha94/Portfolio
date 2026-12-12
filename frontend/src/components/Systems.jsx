@@ -37,14 +37,14 @@ const Systems = () => {
         <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <p className="max-w-2xl leading-relaxed text-zinc-700 dark:text-zinc-300">{system.summary}</p>
           {system.url && (
-          <a
-            href={system.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-emerald-700 hover:underline dark:text-emerald-400"
-          >
-            {system.linkLabel || "Source"} <ArrowUpRightIcon width={12} height={12} />
-          </a>
+            <a
+              href={system.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs text-emerald-700 hover:underline dark:text-emerald-400"
+            >
+              {system.linkLabel || "Source"} <ArrowUpRightIcon width={12} height={12} />
+            </a>
           )}
         </div>
 
